@@ -57,14 +57,14 @@ export default function ProfessionalAgenda() {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <LinearGradient colors={["#1E0F2E", "#2D0A1E"]} style={[styles.header, { paddingTop: insets.top + 16 }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 16, backgroundColor: "#171717", borderBottomWidth: 1, borderBottomColor: "#2A2A2A" }]}>
         <View style={styles.headerTop}>
           <View>
             <Text style={styles.greeting}>Minha Agenda</Text>
             <Text style={styles.name}>{user?.name}</Text>
           </View>
           <Pressable onPress={logout} style={styles.logoutBtn}>
-            <Feather name="log-out" size={18} color="#E8759A" />
+            <Feather name="log-out" size={18} color="#D4B06A" />
           </Pressable>
         </View>
 
@@ -96,12 +96,12 @@ export default function ProfessionalAgenda() {
               <Pressable
                 key={ds}
                 onPress={() => setSelectedDate(day)}
-                style={[styles.dayBtn, isSelected && { backgroundColor: "#E8759A" }]}
+                style={[styles.dayBtn, isSelected && { backgroundColor: "#D4B06A" }]}
               >
-                <Text style={[styles.dayName, { color: isSelected ? "#fff" : "#ffffff80" }]}>
+                <Text style={[styles.dayName, { color: isSelected ? "#0F0F0F" : "#BDBDBD" }]}>
                   {DAY_LABELS[idx]}
                 </Text>
-                <Text style={[styles.dayNum, { color: isSelected ? "#fff" : isToday ? "#E8759A" : "#FAF0F5" }]}>
+                <Text style={[styles.dayNum, { color: isSelected ? "#0F0F0F" : isToday ? "#D4B06A" : "#F7F5F2" }]}>
                   {day.getDate()}
                 </Text>
                 {hasApts && !isSelected && <View style={styles.dot} />}
@@ -109,7 +109,7 @@ export default function ProfessionalAgenda() {
             );
           })}
         </ScrollView>
-      </LinearGradient>
+      </View>
 
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 100 }} showsVerticalScrollIndicator={false}>
         {myApts.length === 0 ? (
@@ -158,19 +158,19 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   header: { paddingHorizontal: 20, paddingBottom: 20 },
   headerTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 },
-  greeting: { color: "#E8759A", fontFamily: "Inter_500Medium", fontSize: 13, marginBottom: 2 },
-  name: { color: "#FAF0F5", fontFamily: "Inter_700Bold", fontSize: 22 },
-  logoutBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#ffffff15", alignItems: "center", justifyContent: "center" },
-  statsRow: { flexDirection: "row", alignItems: "center", backgroundColor: "#ffffff12", borderRadius: 14, padding: 14, marginBottom: 16 },
+  greeting: { color: "#D4B06A", fontFamily: "Inter_500Medium", fontSize: 13, marginBottom: 2 },
+  name: { color: "#F7F5F2", fontFamily: "Inter_700Bold", fontSize: 22 },
+  logoutBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#1E1E1E", alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "#2A2A2A" },
+  statsRow: { flexDirection: "row", alignItems: "center", backgroundColor: "#1E1E1E", borderRadius: 14, padding: 14, marginBottom: 16, borderWidth: 1, borderColor: "#2A2A2A" },
   miniStat: { flex: 1, alignItems: "center" },
-  miniStatValue: { color: "#FAF0F5", fontFamily: "Inter_700Bold", fontSize: 18, marginBottom: 2 },
-  miniStatLabel: { color: "#ffffff70", fontFamily: "Inter_400Regular", fontSize: 11 },
-  miniStatDiv: { width: 1, height: 32, backgroundColor: "#ffffff20" },
+  miniStatValue: { color: "#F7F5F2", fontFamily: "Inter_700Bold", fontSize: 18, marginBottom: 2 },
+  miniStatLabel: { color: "#BDBDBD", fontFamily: "Inter_400Regular", fontSize: 11 },
+  miniStatDiv: { width: 1, height: 32, backgroundColor: "#2A2A2A" },
   weekRow: { flexDirection: "row", gap: 8, paddingVertical: 4 },
   dayBtn: { alignItems: "center", width: 40, paddingVertical: 8, borderRadius: 12 },
   dayName: { fontFamily: "Inter_500Medium", fontSize: 11, marginBottom: 4 },
   dayNum: { fontFamily: "Inter_700Bold", fontSize: 16 },
-  dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: "#E8759A", marginTop: 3 },
+  dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: "#D4B06A", marginTop: 3 },
   empty: { borderRadius: 16, padding: 48, alignItems: "center", gap: 12, borderWidth: 1, marginTop: 20 },
   emptyText: { fontFamily: "Inter_400Regular", fontSize: 15 },
   aptCard: { flexDirection: "row", borderRadius: 16, padding: 14, marginBottom: 10, borderWidth: 1, alignItems: "center", gap: 12 },

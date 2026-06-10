@@ -90,7 +90,7 @@ export default function FinancialScreen() {
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 100 }} showsVerticalScrollIndicator={false}>
         {/* Main stats */}
         <Animated.View entering={FadeInDown.delay(100)}>
-          <LinearGradient colors={["#C9456A", "#8B21A8"]} style={styles.mainCard}>
+          <LinearGradient colors={["#D4B06A", "#8B6A30"]} style={styles.mainCard}>
             <Text style={styles.mainCardLabel}>{t("revenue")}</Text>
             <Text style={styles.mainCardValue}>{formatCurrency(revenue)}</Text>
             <View style={styles.mainCardRow}>
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
   barRank: { fontFamily: "Inter_700Bold", fontSize: 12, width: 22 },
   barName: { fontFamily: "Inter_500Medium", fontSize: 12, flex: 1 },
   barCount: { fontFamily: "Inter_400Regular", fontSize: 11 },
-  barTrack: { flex: 1, height: 6, backgroundColor: "#EDD5E2", borderRadius: 3, overflow: "hidden" },
+  barTrack: { flex: 1, height: 6, backgroundColor: "#2A2A2A", borderRadius: 3, overflow: "hidden" },
   barFill: { height: 6, borderRadius: 3 },
   barRevenue: { fontFamily: "Inter_700Bold", fontSize: 13, width: 70, textAlign: "right" },
   exportRow: { flexDirection: "row", gap: 12, marginTop: 4 },

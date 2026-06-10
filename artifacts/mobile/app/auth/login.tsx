@@ -15,18 +15,13 @@ import {
   TextInput,
   View,
 } from "react-native";
-import Animated, {
-  FadeInDown,
-  FadeInUp,
-} from "react-native-reanimated";
+import Animated, { FadeInDown, FadeInUp } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/contexts/AuthContext";
 import { useI18n } from "@/contexts/I18nContext";
-import { useColors } from "@/hooks/useColors";
 
 export default function LoginScreen() {
-  const colors = useColors();
   const insets = useSafeAreaInsets();
   const { login } = useAuth();
   const { t, language, setLanguage } = useI18n();
@@ -63,11 +58,7 @@ export default function LoginScreen() {
   ];
 
   return (
-    <View style={{ flex: 1 }}>
-      <LinearGradient
-        colors={["#0F0A14", "#1E0F2E", "#2D0A1E"]}
-        style={StyleSheet.absoluteFill}
-      />
+    <View style={styles.root}>
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         style={{ flex: 1 }}
@@ -92,13 +83,14 @@ export default function LoginScreen() {
             ))}
           </Animated.View>
 
-          {/* Logo area */}
+          {/* Logo */}
           <Animated.View entering={FadeInDown.delay(200)} style={styles.logoArea}>
-            <View style={styles.logoCircle}>
-              <Feather name="scissors" size={36} color="#E8759A" />
-            </View>
-            <Text style={styles.appName}>SMARTAPPS</Text>
-            <Text style={styles.appSub}>BEAUTY</Text>
+            <Image
+              source={require("@/assets/images/logo.png")}
+              style={styles.logo}
+              resizeMode="contain"
+            />
+            <Text style={styles.appTagline}>Gestão Premium para Beleza</Text>
           </Animated.View>
 
           {/* Card */}
@@ -108,11 +100,11 @@ export default function LoginScreen() {
 
             {/* Email */}
             <View style={styles.inputWrap}>
-              <Feather name="mail" size={18} color="#9B7585" style={styles.inputIcon} />
+              <Feather name="mail" size={18} color="#BDBDBD" style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder={t("email")}
-                placeholderTextColor="#9B7585"
+                placeholderTextColor="#666"
                 value={email}
                 onChangeText={setEmail}
                 autoCapitalize="none"
@@ -122,17 +114,17 @@ export default function LoginScreen() {
 
             {/* Password */}
             <View style={styles.inputWrap}>
-              <Feather name="lock" size={18} color="#9B7585" style={styles.inputIcon} />
+              <Feather name="lock" size={18} color="#BDBDBD" style={styles.inputIcon} />
               <TextInput
                 style={[styles.input, { flex: 1 }]}
                 placeholder={t("password")}
-                placeholderTextColor="#9B7585"
+                placeholderTextColor="#666"
                 value={password}
                 onChangeText={setPassword}
                 secureTextEntry={!showPw}
               />
               <Pressable onPress={() => setShowPw(!showPw)} style={styles.eyeBtn}>
-                <Feather name={showPw ? "eye-off" : "eye"} size={18} color="#9B7585" />
+                <Feather name={showPw ? "eye-off" : "eye"} size={18} color="#BDBDBD" />
               </Pressable>
             </View>
 
@@ -144,13 +136,13 @@ export default function LoginScreen() {
               disabled={loading}
             >
               <LinearGradient
-                colors={["#E8759A", "#C9456A"]}
+                colors={["#E8C97E", "#D4B06A", "#B8943A"]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
                 style={styles.loginGrad}
               >
                 {loading ? (
-                  <ActivityIndicator color="#fff" />
+                  <ActivityIndicator color="#0F0F0F" />
                 ) : (
                   <Text style={styles.loginBtnText}>{t("login")}</Text>
                 )}
@@ -160,9 +152,7 @@ export default function LoginScreen() {
             <Pressable onPress={() => router.push("/auth/register")} style={styles.registerLink}>
               <Text style={styles.registerLinkText}>
                 {t("noAccount")}{" "}
-                <Text style={{ color: "#E8759A", fontFamily: "Inter_600SemiBold" }}>
-                  {t("register")}
-                </Text>
+                <Text style={styles.registerLinkHighlight}>{t("register")}</Text>
               </Text>
             </Pressable>
           </Animated.View>
@@ -188,32 +178,33 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: "#0F0F0F" },
   scroll: { flexGrow: 1, paddingHorizontal: 24 },
   langRow: { flexDirection: "row", justifyContent: "flex-end", gap: 8, marginBottom: 16 },
-  langBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, borderWidth: 1, borderColor: "#3D2450" },
-  langBtnActive: { backgroundColor: "#C9456A", borderColor: "#C9456A" },
-  langText: { color: "#9B7585", fontFamily: "Inter_500Medium", fontSize: 12 },
-  langTextActive: { color: "#fff" },
+  langBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, borderWidth: 1, borderColor: "#2A2A2A" },
+  langBtnActive: { backgroundColor: "#D4B06A", borderColor: "#D4B06A" },
+  langText: { color: "#BDBDBD", fontFamily: "Inter_500Medium", fontSize: 12 },
+  langTextActive: { color: "#0F0F0F", fontFamily: "Inter_700Bold" },
   logoArea: { alignItems: "center", marginBottom: 40 },
-  logoCircle: { width: 80, height: 80, borderRadius: 40, backgroundColor: "#1E1428", alignItems: "center", justifyContent: "center", marginBottom: 16, borderWidth: 1, borderColor: "#3D2450" },
-  appName: { color: "#FAF0F5", fontFamily: "Inter_700Bold", fontSize: 28, letterSpacing: 6 },
-  appSub: { color: "#E8759A", fontFamily: "Inter_400Regular", fontSize: 14, letterSpacing: 8, marginTop: 2 },
-  card: { backgroundColor: "#1E1428", borderRadius: 24, padding: 28, borderWidth: 1, borderColor: "#3D2450", marginBottom: 24 },
-  cardTitle: { color: "#FAF0F5", fontFamily: "Inter_700Bold", fontSize: 24, marginBottom: 6 },
-  cardSubtitle: { color: "#9B7585", fontFamily: "Inter_400Regular", fontSize: 14, marginBottom: 28 },
-  inputWrap: { flexDirection: "row", alignItems: "center", backgroundColor: "#2D1B40", borderRadius: 14, borderWidth: 1, borderColor: "#3D2450", marginBottom: 14, paddingHorizontal: 14 },
+  logo: { width: 160, height: 120 },
+  appTagline: { color: "#BDBDBD", fontFamily: "Inter_400Regular", fontSize: 13, letterSpacing: 2, marginTop: 8 },
+  card: { backgroundColor: "#171717", borderRadius: 24, padding: 28, borderWidth: 1, borderColor: "#2A2A2A", marginBottom: 24 },
+  cardTitle: { color: "#F7F5F2", fontFamily: "Inter_700Bold", fontSize: 24, marginBottom: 6 },
+  cardSubtitle: { color: "#BDBDBD", fontFamily: "Inter_400Regular", fontSize: 14, marginBottom: 28 },
+  inputWrap: { flexDirection: "row", alignItems: "center", backgroundColor: "#1E1E1E", borderRadius: 14, borderWidth: 1, borderColor: "#2A2A2A", marginBottom: 14, paddingHorizontal: 14 },
   inputIcon: { marginRight: 10 },
-  input: { flex: 1, height: 50, color: "#FAF0F5", fontFamily: "Inter_400Regular", fontSize: 15 },
+  input: { flex: 1, height: 50, color: "#F7F5F2", fontFamily: "Inter_400Regular", fontSize: 15 },
   eyeBtn: { padding: 8 },
   errorText: { color: "#EF4444", fontFamily: "Inter_400Regular", fontSize: 13, marginBottom: 12, textAlign: "center" },
   loginBtn: { marginTop: 6, borderRadius: 14, overflow: "hidden" },
   loginGrad: { height: 52, alignItems: "center", justifyContent: "center" },
-  loginBtnText: { color: "#fff", fontFamily: "Inter_700Bold", fontSize: 16 },
+  loginBtnText: { color: "#0F0F0F", fontFamily: "Inter_700Bold", fontSize: 16, letterSpacing: 1 },
   registerLink: { marginTop: 20, alignItems: "center" },
-  registerLinkText: { color: "#9B7585", fontFamily: "Inter_400Regular", fontSize: 14 },
-  demoBox: { backgroundColor: "#1E1428", borderRadius: 16, padding: 16, borderWidth: 1, borderColor: "#3D2450" },
-  demoTitle: { color: "#9B7585", fontFamily: "Inter_500Medium", fontSize: 12, marginBottom: 10 },
-  demoItem: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: "#2D1B40" },
-  demoLabel: { color: "#E8759A", fontFamily: "Inter_600SemiBold", fontSize: 13 },
-  demoEmail: { color: "#FAF0F5", fontFamily: "Inter_400Regular", fontSize: 13 },
+  registerLinkText: { color: "#BDBDBD", fontFamily: "Inter_400Regular", fontSize: 14 },
+  registerLinkHighlight: { color: "#D4B06A", fontFamily: "Inter_600SemiBold" },
+  demoBox: { backgroundColor: "#171717", borderRadius: 16, padding: 16, borderWidth: 1, borderColor: "#2A2A2A" },
+  demoTitle: { color: "#BDBDBD", fontFamily: "Inter_500Medium", fontSize: 12, marginBottom: 10 },
+  demoItem: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: "#1E1E1E" },
+  demoLabel: { color: "#D4B06A", fontFamily: "Inter_600SemiBold", fontSize: 13 },
+  demoEmail: { color: "#F7F5F2", fontFamily: "Inter_400Regular", fontSize: 13 },
 });

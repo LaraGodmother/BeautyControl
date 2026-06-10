@@ -9,7 +9,7 @@ import { Language, useI18n } from "@/contexts/I18nContext";
 import { useSalon } from "@/contexts/SalonContext";
 import { useColors } from "@/hooks/useColors";
 
-const COLORS_OPTIONS = ["#C9456A", "#8B5CF6", "#3B82F6", "#10B981", "#F59E0B", "#EF4444"];
+const COLORS_OPTIONS = ["#D4B06A", "#C9A86A", "#8B5CF6", "#3B82F6", "#10B981", "#EF4444"];
 const LANGUAGES: { key: Language; flag: string; label: string }[] = [
   { key: "pt", flag: "🇧🇷", label: "Português" },
   { key: "en", flag: "🇺🇸", label: "English" },

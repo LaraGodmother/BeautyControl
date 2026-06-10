@@ -24,10 +24,7 @@ export default function ClientHome() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 100 }}>
         {/* Cover */}
-        <LinearGradient
-          colors={["#1E0F2E", "#2D0A1E"]}
-          style={[styles.cover, { paddingTop: insets.top + 16 }]}
-        >
+        <View style={[styles.cover, { paddingTop: insets.top + 16, backgroundColor: "#171717", borderBottomWidth: 1, borderBottomColor: "#2A2A2A" }]}>
           {/* Header */}
           <View style={styles.coverHeader}>
             <View>
@@ -35,24 +32,24 @@ export default function ClientHome() {
               <Text style={styles.coverSalonName}>{settings.name}</Text>
             </View>
             <Pressable onPress={logout} style={styles.logoutBtn}>
-              <Feather name="log-out" size={18} color="#ffffff70" />
+              <Feather name="log-out" size={18} color="#BDBDBD" />
             </Pressable>
           </View>
 
           {/* Salon info */}
           <View style={styles.salonCard}>
             <View style={styles.salonAvatar}>
-              <Feather name="scissors" size={28} color="#E8759A" />
+              <Feather name="scissors" size={28} color="#D4B06A" />
             </View>
             <View style={styles.salonInfo}>
               <Text style={styles.salonName}>{settings.name}</Text>
               <View style={styles.salonMeta}>
-                <Feather name="map-pin" size={12} color="#ffffff80" />
+                <Feather name="map-pin" size={12} color="#BDBDBD" />
                 <Text style={styles.salonMetaText}>São Paulo, SP</Text>
               </View>
               <View style={styles.ratingRow}>
                 {[1, 2, 3, 4, 5].map((s) => (
-                  <Feather key={s} name="star" size={12} color="#F59E0B" />
+                  <Feather key={s} name="star" size={12} color="#D4B06A" />
                 ))}
                 <Text style={styles.ratingText}>5.0 · Excelente</Text>
               </View>
@@ -62,17 +59,17 @@ export default function ClientHome() {
           {/* Quick book CTA */}
           <Pressable onPress={() => router.push("/client/book")} style={styles.bookCta}>
             <LinearGradient
-              colors={["#C9456A", "#E8759A"]}
+              colors={["#E8C97E", "#D4B06A", "#B8943A"]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={styles.bookCtaGrad}
             >
-              <Feather name="calendar" size={20} color="#fff" />
+              <Feather name="calendar" size={20} color="#0F0F0F" />
               <Text style={styles.bookCtaText}>{t("book")} agora</Text>
-              <Feather name="arrow-right" size={18} color="#fff" />
+              <Feather name="arrow-right" size={18} color="#0F0F0F" />
             </LinearGradient>
           </Pressable>
-        </LinearGradient>
+        </View>
 
         {/* Professionals */}
         <View style={styles.section}>
@@ -132,20 +129,20 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   cover: { paddingHorizontal: 20, paddingBottom: 24 },
   coverHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 },
-  coverGreeting: { color: "#E8759A", fontFamily: "Inter_500Medium", fontSize: 13, marginBottom: 2 },
-  coverSalonName: { color: "#FAF0F5", fontFamily: "Inter_700Bold", fontSize: 20 },
-  logoutBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#ffffff10", alignItems: "center", justifyContent: "center" },
-  salonCard: { flexDirection: "row", gap: 14, alignItems: "center", backgroundColor: "#ffffff10", borderRadius: 18, padding: 16, marginBottom: 20 },
-  salonAvatar: { width: 60, height: 60, borderRadius: 30, backgroundColor: "#ffffff15", alignItems: "center", justifyContent: "center" },
+  coverGreeting: { color: "#D4B06A", fontFamily: "Inter_500Medium", fontSize: 13, marginBottom: 2 },
+  coverSalonName: { color: "#F7F5F2", fontFamily: "Inter_700Bold", fontSize: 20 },
+  logoutBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: "#1E1E1E", alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "#2A2A2A" },
+  salonCard: { flexDirection: "row", gap: 14, alignItems: "center", backgroundColor: "#1E1E1E", borderRadius: 18, padding: 16, marginBottom: 20, borderWidth: 1, borderColor: "#2A2A2A" },
+  salonAvatar: { width: 60, height: 60, borderRadius: 30, backgroundColor: "#D4B06A22", alignItems: "center", justifyContent: "center" },
   salonInfo: { flex: 1 },
-  salonName: { color: "#FAF0F5", fontFamily: "Inter_700Bold", fontSize: 17, marginBottom: 4 },
+  salonName: { color: "#F7F5F2", fontFamily: "Inter_700Bold", fontSize: 17, marginBottom: 4 },
   salonMeta: { flexDirection: "row", alignItems: "center", gap: 4, marginBottom: 6 },
-  salonMetaText: { color: "#ffffff80", fontFamily: "Inter_400Regular", fontSize: 12 },
+  salonMetaText: { color: "#BDBDBD", fontFamily: "Inter_400Regular", fontSize: 12 },
   ratingRow: { flexDirection: "row", alignItems: "center", gap: 3 },
-  ratingText: { color: "#ffffff80", fontFamily: "Inter_400Regular", fontSize: 11, marginLeft: 4 },
+  ratingText: { color: "#BDBDBD", fontFamily: "Inter_400Regular", fontSize: 11, marginLeft: 4 },
   bookCta: { borderRadius: 16, overflow: "hidden" },
   bookCtaGrad: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, paddingVertical: 16 },
-  bookCtaText: { color: "#fff", fontFamily: "Inter_700Bold", fontSize: 16, flex: 1, textAlign: "center" },
+  bookCtaText: { color: "#0F0F0F", fontFamily: "Inter_700Bold", fontSize: 16, flex: 1, textAlign: "center" },
   section: { paddingHorizontal: 16, marginTop: 24 },
   sectionTitle: { fontFamily: "Inter_700Bold", fontSize: 17, marginBottom: 14 },
   proCard: { alignItems: "center", padding: 16, borderRadius: 18, borderWidth: 1, width: 110 },

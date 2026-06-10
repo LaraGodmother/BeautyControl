@@ -1,4 +1,4 @@
-# SMARTAPPS BEAUTY
+# BeautyControl
 
 A full SaaS mobile app for beauty salons, barbershops, and aesthetic clinics. Multi-tenant system with 3 user roles (Admin, Professional, Client), scheduling/calendar, real-time chat, financial reports, service management with profit margins, professional calculator/notes, and 4-language i18n (PT/EN/FR/ES).
 
@@ -49,7 +49,8 @@ A full SaaS mobile app for beauty salons, barbershops, and aesthetic clinics. Mu
 ## User preferences
 
 - Language: Portuguese (PT-BR) default, 4-language support
-- Theme: Deep purple/rose gold beauty aesthetic
+- Theme: Premium black/gold luxury aesthetic (#0F0F0F background, #D4B06A gold)
+- Logo: assets/images/logo.png (gold lotus on black)
 - Demo accounts (password: 123456): admin@beauty.com, lucia@beauty.com, carlos@beauty.com, maria@email.com
 - Professional invite code: BEAUTY2024
 

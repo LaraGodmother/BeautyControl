@@ -48,21 +48,18 @@ export default function AdminDashboard() {
         contentContainerStyle={{ paddingBottom: 100 }}
       >
         {/* Header */}
-        <LinearGradient
-          colors={["#1E0F2E", "#2D0A1E"]}
-          style={[styles.header, { paddingTop: insets.top + 16 }]}
-        >
+        <View style={[styles.header, { paddingTop: insets.top + 16, backgroundColor: "#171717", borderBottomWidth: 1, borderBottomColor: "#2A2A2A" }]}>
           <View style={styles.headerContent}>
             <View>
               <Text style={styles.headerSub}>{settings.name}</Text>
-              <Text style={styles.headerTitle}>Olá, {user?.name?.split(" ")[0]}</Text>
+              <Text style={styles.headerTitle}>Olá, {user?.name?.split(" ")[0]} 👋</Text>
             </View>
             <View style={styles.headerActions}>
               <Pressable onPress={() => router.push("/admin/settings")} style={styles.headerBtn}>
-                <Feather name="settings" size={20} color="#FAF0F5" />
+                <Feather name="settings" size={20} color="#BDBDBD" />
               </Pressable>
               <Pressable onPress={logout} style={styles.headerBtn}>
-                <Feather name="log-out" size={20} color="#E8759A" />
+                <Feather name="log-out" size={20} color="#D4B06A" />
               </Pressable>
             </View>
           </View>
@@ -70,7 +67,7 @@ export default function AdminDashboard() {
           {/* Stat cards */}
           <View style={styles.statsRow}>
             <Animated.View entering={FadeInDown.delay(100)} style={[styles.statCard, { flex: 1.3 }]}>
-              <LinearGradient colors={["#C9456A", "#E8759A"]} style={styles.statGrad}>
+              <LinearGradient colors={["#D4B06A", "#B8943A"]} style={styles.statGrad}>
                 <Text style={styles.statLabel}>{t("todayRevenue")}</Text>
                 <Text style={styles.statValue}>{formatCurrency(todayRevenue)}</Text>
                 <Text style={styles.statSub}>{completedToday.length} concluídos</Text>
@@ -79,7 +76,7 @@ export default function AdminDashboard() {
 
             <View style={{ flex: 1, gap: 10 }}>
               <Animated.View entering={FadeInDown.delay(200)} style={styles.miniCard}>
-                <Feather name="calendar" size={16} color="#E8759A" />
+                <Feather name="calendar" size={16} color="#D4B06A" />
                 <Text style={styles.miniValue}>{todayApts.length}</Text>
                 <Text style={styles.miniLabel}>{t("appointments")}</Text>
               </Animated.View>
@@ -90,7 +87,7 @@ export default function AdminDashboard() {
               </Animated.View>
             </View>
           </View>
-        </LinearGradient>
+        </View>
 
         {/* Week revenue */}
         <Animated.View entering={FadeInDown.delay(300)} style={[styles.weekCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -99,15 +96,15 @@ export default function AdminDashboard() {
               <Text style={[styles.weekLabel, { color: colors.mutedForeground }]}>{t("totalClients")}</Text>
               <Text style={[styles.weekValue, { color: colors.foreground }]}>{clients.length}</Text>
             </View>
-            <View style={styles.weekDivider} />
+            <View style={[styles.weekDivider, { backgroundColor: colors.border }]} />
             <View>
               <Text style={[styles.weekLabel, { color: colors.mutedForeground }]}>{t("weekRevenue")}</Text>
               <Text style={[styles.weekValue, { color: "#10B981" }]}>{formatCurrency(weekRevenue)}</Text>
             </View>
-            <View style={styles.weekDivider} />
+            <View style={[styles.weekDivider, { backgroundColor: colors.border }]} />
             <View>
               <Text style={[styles.weekLabel, { color: colors.mutedForeground }]}>Ticket Médio</Text>
-              <Text style={[styles.weekValue, { color: colors.foreground }]}>
+              <Text style={[styles.weekValue, { color: colors.primary }]}>
                 {formatCurrency(completedToday.length > 0 ? todayRevenue / completedToday.length : 0)}
               </Text>
             </View>
@@ -119,7 +116,7 @@ export default function AdminDashboard() {
           <Text style={[styles.sectionTitle, { color: colors.foreground }]}>{t("quickActions")}</Text>
           <View style={styles.actionsRow}>
             {[
-              { icon: "plus", label: t("newAppointment"), color: "#C9456A", onPress: () => router.push("/admin/agenda") },
+              { icon: "plus", label: t("newAppointment"), color: "#D4B06A", onPress: () => router.push("/admin/agenda") },
               { icon: "user-plus", label: t("newClient"), color: "#3B82F6", onPress: () => router.push("/admin/clients") },
               { icon: "scissors", label: t("services"), color: "#8B5CF6", onPress: () => router.push("/admin/services") },
               { icon: "bar-chart-2", label: t("financial"), color: "#10B981", onPress: () => router.push("/admin/financial") },
@@ -129,7 +126,7 @@ export default function AdminDashboard() {
                 onPress={action.onPress}
                 style={({ pressed }) => [styles.actionBtn, { backgroundColor: colors.card, borderColor: colors.border, opacity: pressed ? 0.75 : 1 }]}
               >
-                <View style={[styles.actionIcon, { backgroundColor: action.color + "20" }]}>
+                <View style={[styles.actionIcon, { backgroundColor: action.color + "22" }]}>
                   <Feather name={action.icon as any} size={20} color={action.color} />
                 </View>
                 <Text style={[styles.actionLabel, { color: colors.foreground }]}>{action.label}</Text>
@@ -164,7 +161,7 @@ export default function AdminDashboard() {
                 </View>
                 <View style={styles.aptRight}>
                   <Text style={[styles.aptPrice, { color: colors.primary }]}>{formatCurrency(apt.price)}</Text>
-                  <View style={[styles.statusBadge, { backgroundColor: statusColor[apt.status] + "20" }]}>
+                  <View style={[styles.statusBadge, { backgroundColor: statusColor[apt.status] + "22" }]}>
                     <Text style={[styles.statusText, { color: statusColor[apt.status] }]}>
                       {statusLabel[apt.status]}
                     </Text>
@@ -183,24 +180,24 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   header: { paddingHorizontal: 20, paddingBottom: 24 },
   headerContent: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 },
-  headerSub: { color: "#E8759A", fontFamily: "Inter_500Medium", fontSize: 12, letterSpacing: 2, marginBottom: 4 },
-  headerTitle: { color: "#FAF0F5", fontFamily: "Inter_700Bold", fontSize: 24 },
+  headerSub: { color: "#D4B06A", fontFamily: "Inter_500Medium", fontSize: 12, letterSpacing: 2, marginBottom: 4 },
+  headerTitle: { color: "#F7F5F2", fontFamily: "Inter_700Bold", fontSize: 24 },
   headerActions: { flexDirection: "row", gap: 8 },
-  headerBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#ffffff18", alignItems: "center", justifyContent: "center" },
+  headerBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#1E1E1E", alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "#2A2A2A" },
   statsRow: { flexDirection: "row", gap: 12 },
   statCard: { borderRadius: 18, overflow: "hidden" },
   statGrad: { padding: 18, flex: 1 },
-  statLabel: { color: "#ffffff99", fontFamily: "Inter_500Medium", fontSize: 11, marginBottom: 8 },
-  statValue: { color: "#fff", fontFamily: "Inter_700Bold", fontSize: 24, marginBottom: 4 },
-  statSub: { color: "#ffffff99", fontFamily: "Inter_400Regular", fontSize: 12 },
-  miniCard: { backgroundColor: "#ffffff18", borderRadius: 14, padding: 12, flexDirection: "row", alignItems: "center", gap: 8 },
-  miniValue: { color: "#FAF0F5", fontFamily: "Inter_700Bold", fontSize: 18, flex: 1 },
-  miniLabel: { color: "#ffffff80", fontFamily: "Inter_400Regular", fontSize: 11 },
+  statLabel: { color: "#00000099", fontFamily: "Inter_500Medium", fontSize: 11, marginBottom: 8 },
+  statValue: { color: "#0F0F0F", fontFamily: "Inter_700Bold", fontSize: 24, marginBottom: 4 },
+  statSub: { color: "#00000099", fontFamily: "Inter_400Regular", fontSize: 12 },
+  miniCard: { backgroundColor: "#1E1E1E", borderRadius: 14, padding: 12, flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, borderColor: "#2A2A2A" },
+  miniValue: { color: "#F7F5F2", fontFamily: "Inter_700Bold", fontSize: 18, flex: 1 },
+  miniLabel: { color: "#BDBDBD", fontFamily: "Inter_400Regular", fontSize: 11 },
   weekCard: { margin: 16, borderRadius: 16, padding: 20, borderWidth: 1 },
   weekRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   weekLabel: { fontFamily: "Inter_400Regular", fontSize: 11, marginBottom: 4 },
   weekValue: { fontFamily: "Inter_700Bold", fontSize: 18 },
-  weekDivider: { width: 1, height: 36, backgroundColor: "#EDD5E2" },
+  weekDivider: { width: 1, height: 36 },
   section: { paddingHorizontal: 16, marginBottom: 24 },
   sectionTitle: { fontFamily: "Inter_700Bold", fontSize: 17, marginBottom: 14 },
   actionsRow: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
