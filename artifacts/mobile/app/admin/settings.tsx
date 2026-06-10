@@ -71,12 +71,17 @@ export default function SettingsScreen() {
           </Pressable>
         </View>
 
-        {/* Invite code */}
+        {/* Salon code */}
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>{t("inviteCodeLabel")}</Text>
         <View style={[styles.inviteBox, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Feather name="key" size={18} color={colors.primary} />
-          <Text style={[styles.inviteCode, { color: colors.primary }]}>{user?.inviteCode || "BEAUTY2024"}</Text>
-          <Pressable onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); Alert.alert("Código copiado!", "Compartilhe com seus profissionais."); }}>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.inviteCode, { color: colors.primary }]}>{user?.salonCode || "BC-847291"}</Text>
+            <Text style={{ color: colors.mutedForeground, fontSize: 11, fontFamily: "Inter_400Regular", marginTop: 2 }}>
+              Compartilhe com profissionais e clientes
+            </Text>
+          </View>
+          <Pressable onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); Alert.alert("✓ Código copiado!", `${user?.salonCode || "BC-847291"}\n\nCompartilhe este código com seus profissionais e clientes.`); }}>
             <Feather name="copy" size={18} color={colors.mutedForeground} />
           </Pressable>
         </View>

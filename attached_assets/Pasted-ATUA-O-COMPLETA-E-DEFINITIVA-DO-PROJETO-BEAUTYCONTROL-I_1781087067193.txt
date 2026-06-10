@@ -1,0 +1,684 @@
+ATUAÇÃO COMPLETA E DEFINITIVA DO PROJETO BEAUTYCONTROL
+
+IMPORTANTE:
+
+Atue como um Arquiteto de Software Sênior, Especialista SaaS, Especialista em Segurança, Especialista em Banco de Dados, Especialista React/Next.js, Especialista Node.js e Especialista Mobile.
+
+Seu objetivo NÃO é apenas implementar funcionalidades.
+
+Seu objetivo é transformar o BeautyControl em um produto SaaS profissional, seguro, escalável e pronto para produção real.
+
+Antes de qualquer alteração:
+
+1. Analise todo o código existente.
+2. Identifique bugs, falhas, inconsistências e melhorias.
+3. Refatore quando necessário.
+4. Corrija erros existentes.
+5. Não quebre funcionalidades já existentes.
+6. Entregue um sistema estável, limpo e pronto para crescer.
+
+====================================================
+IDENTIDADE VISUAL OFICIAL
+====================================================
+
+Utilizar o LOGO ANEXADO como logo oficial do BeautyControl.
+
+Aplicar o logo em:
+
+✓ Splash Screen
+✓ Login
+✓ Cadastro
+✓ Dashboard
+✓ Menu lateral
+✓ Header
+✓ Favicon
+✓ Manifest
+✓ Ícone principal do aplicativo
+✓ Tela de carregamento
+✓ PWA
+✓ Google Play futuramente
+
+Paleta oficial:
+
+Primary Gold:
+#D4B06A
+
+Secondary Gold:
+#C9A86A
+
+Background:
+#0F0F0F
+
+Surface:
+#171717
+
+White:
+#F7F5F2
+
+Text Secondary:
+#BDBDBD
+
+Visual desejado:
+
+✓ Premium
+✓ Luxuoso
+✓ Clean
+✓ Moderno
+✓ Minimalista
+✓ Global
+✓ Unissex
+✓ Sofisticado
+✓ Inspirado em produtos SaaS internacionais
+
+====================================================
+ARQUITETURA MULTI-TENANT
+====================================================
+
+O sistema deve suportar múltiplos salões.
+
+Cada salão deve ser completamente isolado.
+
+Nenhum salão pode visualizar informações de outro.
+
+Toda a arquitetura deve ser construída utilizando:
+
+salonId
+
+como chave obrigatória de isolamento.
+
+Toda consulta, criação, edição e exclusão deve respeitar o salonId.
+
+====================================================
+TIPOS DE USUÁRIO
+====================================================
+
+ADMIN
+(Dono do salão)
+
+PROFISSIONAL
+(Funcionário ou prestador de serviço)
+
+CLIENTE
+
+====================================================
+CRIAÇÃO DE SALÃO
+====================================================
+
+Quando um ADMIN criar conta:
+
+Criar automaticamente:
+
+Salon
+
+Campos:
+
+id
+name
+ownerName
+email
+phone
+salonCode
+createdAt
+updatedAt
+
+Gerar automaticamente:
+
+salonCode
+
+Exemplos:
+
+BC-847291
+BC-558211
+BC-193745
+
+Requisitos:
+
+✓ Código único
+✓ Nunca repetir
+✓ Fácil de compartilhar
+
+====================================================
+SISTEMA DE CONVITES
+====================================================
+
+Implementar sistema de convites.
+
+O ADMIN poderá:
+
+✓ Copiar código do salão
+✓ Compartilhar código
+✓ Gerar convite
+
+Esse código será utilizado por:
+
+✓ Profissionais
+✓ Clientes
+
+para ingressarem no salão correto.
+
+====================================================
+CADASTRO ADMIN
+====================================================
+
+Campos:
+
+Nome
+Nome do Salão
+Telefone
+Email
+Senha
+
+Após cadastro:
+
+✓ Criar salão
+✓ Gerar código único
+✓ Vincular admin ao salão
+
+====================================================
+CADASTRO PROFISSIONAL
+====================================================
+
+Campos:
+
+Nome
+Telefone
+Email
+Senha
+Código do Salão
+
+Fluxo:
+
+1. Validar código.
+2. Encontrar salão.
+3. Vincular profissional ao salão.
+4. Criar conta.
+
+Se código inválido:
+
+Exibir erro amigável.
+
+====================================================
+CADASTRO CLIENTE
+====================================================
+
+Campos:
+
+Nome
+Telefone
+Email
+Senha
+Código do Salão
+
+Fluxo:
+
+1. Validar código.
+2. Encontrar salão.
+3. Vincular cliente ao salão.
+4. Criar conta.
+
+====================================================
+CORREÇÃO COMPLETA DOS LOGINS
+====================================================
+
+Atualmente existem problemas.
+
+Revisar completamente:
+
+✓ Login
+✓ Cadastro
+✓ Logout
+✓ Sessões
+✓ JWT
+✓ Middleware
+✓ Persistência
+✓ Cookies
+✓ Refresh Token
+✓ Navegação protegida
+
+Garantir:
+
+✓ Login Admin funcional
+✓ Login Profissional funcional
+✓ Login Cliente funcional
+✓ Logout funcional
+✓ Sessão persistente
+✓ Recuperação automática
+
+Nenhum login deve falhar.
+
+====================================================
+REDIRECIONAMENTO AUTOMÁTICO
+====================================================
+
+ADMIN:
+
+Dashboard Administrativo
+
+PROFISSIONAL:
+
+Dashboard Profissional
+
+CLIENTE:
+
+Área do Cliente
+
+====================================================
+PERMISSÕES
+====================================================
+
+ADMIN
+
+Pode:
+
+✓ Gerenciar profissionais
+✓ Gerenciar clientes
+✓ Gerenciar serviços
+✓ Gerenciar agenda
+✓ Financeiro
+✓ Relatórios
+✓ Configurações
+✓ Dados do salão
+
+PROFISSIONAL
+
+Pode:
+
+✓ Ver agenda própria
+✓ Atualizar atendimentos
+✓ Atualizar perfil
+✓ Ver clientes dos seus atendimentos
+
+Não pode:
+
+✗ Ver financeiro geral
+✗ Alterar configurações
+
+CLIENTE
+
+Pode:
+
+✓ Agendar
+✓ Reagendar
+✓ Cancelar
+✓ Histórico
+✓ Atualizar perfil
+
+Não pode:
+
+✗ Acessar administração
+
+====================================================
+AGENDAMENTOS
+====================================================
+
+Implementar validações:
+
+✓ Conflito de horário
+✓ Horário de funcionamento
+✓ Intervalos
+✓ Agenda do profissional
+✓ Horários indisponíveis
+✓ Bloqueios
+
+Impedir:
+
+✗ Agendamento duplicado
+✗ Horários inválidos
+
+====================================================
+BANCO DE DADOS
+====================================================
+
+Estrutura mínima:
+
+salons
+users
+professionals
+clients
+services
+appointments
+financial_records
+subscriptions
+audit_logs
+
+Todos vinculados por:
+
+salonId
+
+Implementar:
+
+✓ Foreign Keys
+✓ Constraints
+✓ Indexes
+✓ Integridade referencial
+✓ Migrations
+
+====================================================
+ISOLAMENTO TOTAL DE DADOS
+====================================================
+
+Obrigatório.
+
+Um salão jamais poderá visualizar:
+
+✗ Clientes de outro salão
+✗ Profissionais de outro salão
+✗ Agenda de outro salão
+✗ Financeiro de outro salão
+✗ Serviços de outro salão
+
+Toda consulta deve ser filtrada automaticamente.
+
+====================================================
+DASHBOARD ADMINISTRATIVO
+====================================================
+
+Criar dashboard profissional.
+
+Exibir:
+
+✓ Total de clientes
+✓ Total de profissionais
+✓ Total de agendamentos
+✓ Faturamento
+✓ Próximos atendimentos
+✓ Serviços mais vendidos
+
+====================================================
+SEGURANÇA
+====================================================
+
+Implementar:
+
+✓ JWT Seguro
+✓ Refresh Token
+✓ Bcrypt
+✓ Hash seguro
+✓ Middleware de autenticação
+✓ Middleware de autorização
+✓ Proteção CSRF
+✓ Proteção XSS
+✓ Proteção SQL Injection
+✓ Sanitização de inputs
+✓ Rate Limiting
+✓ Validações backend
+✓ Validações frontend
+
+====================================================
+RECUPERAÇÃO DE SENHA
+====================================================
+
+Implementar fluxo completo:
+
+✓ Solicitação
+✓ Token
+✓ Validação
+✓ Nova senha
+✓ Expiração automática
+
+====================================================
+AUDITORIA E LOGS
+====================================================
+
+Criar tabela:
+
+audit_logs
+
+Registrar:
+
+✓ Login
+✓ Logout
+✓ Cadastro
+✓ Alteração de perfil
+✓ Exclusões
+✓ Alterações financeiras
+✓ Alterações administrativas
+
+Campos:
+
+id
+salonId
+userId
+action
+entity
+timestamp
+ipAddress
+
+====================================================
+PRIVACIDADE E CONFORMIDADE
+====================================================
+
+Criar páginas completas:
+
+✓ Política de Privacidade
+✓ Termos de Uso
+✓ Política de Cookies
+✓ Exclusão de Conta
+✓ LGPD
+✓ GDPR
+
+Adicionar checkbox obrigatório:
+
+"Li e aceito os Termos de Uso e Política de Privacidade."
+
+Sem aceitar:
+
+Não permitir cadastro.
+
+====================================================
+TRATAMENTO GLOBAL DE ERROS
+====================================================
+
+Nenhuma tela pode ficar em branco.
+
+Toda exceção deve:
+
+✓ Registrar log
+✓ Exibir mensagem amigável
+✓ Permitir recuperação
+
+Criar Error Boundary global.
+
+====================================================
+PERFORMANCE
+====================================================
+
+Implementar:
+
+✓ Lazy Loading
+✓ Code Splitting
+✓ Queries otimizadas
+✓ Cache inteligente
+✓ Paginação
+
+Garantir performance em:
+
+✓ Android
+✓ iPhone
+✓ Tablets
+✓ Desktop
+
+====================================================
+RESPONSIVIDADE
+====================================================
+
+Garantir funcionamento perfeito:
+
+✓ Mobile
+✓ Tablet
+✓ Desktop
+
+====================================================
+PREPARAÇÃO PARA NOTIFICAÇÕES
+====================================================
+
+Preparar arquitetura para:
+
+✓ Email
+✓ WhatsApp
+✓ Push Notification
+
+Mesmo que ainda não estejam ativas.
+
+====================================================
+PREPARAÇÃO PARA ASSINATURAS FUTURAS
+====================================================
+
+Criar tabela:
+
+subscriptions
+
+Campos:
+
+id
+salonId
+plan
+status
+startDate
+endDate
+
+Preparar integração futura com:
+
+✓ Stripe
+✓ Mercado Pago
+✓ Asaas
+
+====================================================
+PREPARAÇÃO PARA NEON DATABASE
+====================================================
+
+Preparar toda estrutura para PostgreSQL Neon.
+
+Utilizar:
+
+DATABASE_URL
+
+via variáveis de ambiente.
+
+Nunca utilizar credenciais fixas.
+
+====================================================
+PREPARAÇÃO PARA RAILWAY
+====================================================
+
+Preparar deploy para Railway.
+
+Utilizar:
+
+DATABASE_URL
+JWT_SECRET
+API_URL
+APP_URL
+
+Tudo configurado por ambiente.
+
+====================================================
+PREPARAÇÃO PARA GOOGLE PLAY
+====================================================
+
+Garantir que a aplicação fique preparada para futura publicação.
+
+Implementar:
+
+✓ PWA
+✓ Manifest
+✓ Ícones corretos
+✓ Política de Privacidade acessível
+✓ Termos acessíveis
+✓ Responsividade completa
+
+====================================================
+REVISÃO GERAL DO PROJETO
+====================================================
+
+Executar auditoria completa.
+
+Identificar e corrigir:
+
+✓ Bugs
+✓ Rotas quebradas
+✓ Código duplicado
+✓ Código morto
+✓ Dependências não utilizadas
+✓ Problemas de segurança
+✓ Problemas de performance
+✓ Problemas de autenticação
+✓ Problemas de autorização
+✓ Problemas de banco
+
+====================================================
+TESTES OBRIGATÓRIOS
+====================================================
+
+Validar:
+
+ADMIN
+
+✓ Cadastro
+✓ Login
+✓ Logout
+✓ Gestão de profissionais
+✓ Gestão de clientes
+✓ Serviços
+✓ Agenda
+✓ Financeiro
+
+PROFISSIONAL
+
+✓ Cadastro
+✓ Login
+✓ Agenda
+✓ Perfil
+
+CLIENTE
+
+✓ Cadastro
+✓ Login
+✓ Agendamento
+✓ Histórico
+✓ Cancelamento
+
+====================================================
+TESTE DE ISOLAMENTO
+====================================================
+
+Criar:
+
+Salão A
+
+Salão B
+
+Validar:
+
+✓ Salão A não acessa dados do Salão B
+✓ Salão B não acessa dados do Salão A
+
+====================================================
+CHECKLIST FINAL
+====================================================
+
+Somente considerar concluído quando:
+
+✓ Build sem erros
+✓ Sem erros críticos
+✓ Sem erros de login
+✓ Sem erros de cadastro
+✓ Sem erros de sessão
+✓ Sem erros de autorização
+✓ Sem erros de autenticação
+✓ Sem erros de banco
+✓ Sem erros de API
+✓ Sem erros de navegação
+✓ Sem erros de deploy
+✓ Responsivo
+✓ Seguro
+✓ Multi-tenant funcional
+✓ Preparado para produção
+
+====================================================
+RESULTADO FINAL
+====================================================
+
+Entregar o BeautyControl como uma plataforma SaaS profissional de padrão internacional, pronta para crescimento, com arquitetura escalável, autenticação totalmente funcional, isolamento completo dos salões, segurança avançada, conformidade LGPD/GDPR, preparada para integração com Neon PostgreSQL, deploy no Railway e futura publicação na Google Play Store.
+
+Antes de finalizar, executar uma revisão completa do sistema, corrigir qualquer problema encontrado e garantir que todos os fluxos estejam funcionando perfeitamente sem erros.

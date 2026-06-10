@@ -149,6 +149,10 @@ export default function LoginScreen() {
               </LinearGradient>
             </Pressable>
 
+            <Pressable onPress={() => router.push("/auth/forgot-password")} style={styles.forgotLink}>
+              <Text style={styles.forgotLinkText}>Esqueci minha senha</Text>
+            </Pressable>
+
             <Pressable onPress={() => router.push("/auth/register")} style={styles.registerLink}>
               <Text style={styles.registerLinkText}>
                 {t("noAccount")}{" "}
@@ -199,7 +203,9 @@ const styles = StyleSheet.create({
   loginBtn: { marginTop: 6, borderRadius: 14, overflow: "hidden" },
   loginGrad: { height: 52, alignItems: "center", justifyContent: "center" },
   loginBtnText: { color: "#0F0F0F", fontFamily: "Inter_700Bold", fontSize: 16, letterSpacing: 1 },
-  registerLink: { marginTop: 20, alignItems: "center" },
+  forgotLink: { marginTop: 14, alignItems: "center" },
+  forgotLinkText: { color: "#BDBDBD", fontFamily: "Inter_400Regular", fontSize: 13 },
+  registerLink: { marginTop: 12, alignItems: "center" },
   registerLinkText: { color: "#BDBDBD", fontFamily: "Inter_400Regular", fontSize: 14 },
   registerLinkHighlight: { color: "#D4B06A", fontFamily: "Inter_600SemiBold" },
   demoBox: { backgroundColor: "#171717", borderRadius: 16, padding: 16, borderWidth: 1, borderColor: "#2A2A2A" },

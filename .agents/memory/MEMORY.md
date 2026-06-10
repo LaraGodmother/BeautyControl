@@ -1,1 +1,2 @@
 - [Expo role-based routing](expo-role-routing.md) — auth router in (tabs)/index.tsx + each role needs its own named segment folder with Tabs layout; auth/ needs _layout.tsx
+- [BeautyControl multi-tenant](beautycontrol-multitenant.md) — BC-XXXXXX salon codes, salons_registry in AsyncStorage, admin creates salon on register; pro/client join via code

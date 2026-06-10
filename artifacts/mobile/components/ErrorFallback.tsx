@@ -69,12 +69,13 @@ export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
       ) : null}
 
       <View style={styles.content}>
+        <Feather name="alert-triangle" size={48} color={colors.primary} style={{ marginBottom: 8 }} />
         <Text style={[styles.title, { color: colors.foreground }]}>
-          Something went wrong
+          Algo deu errado
         </Text>
 
         <Text style={[styles.message, { color: colors.mutedForeground }]}>
-          Please reload the app to continue.
+          Ocorreu um erro inesperado. Recarregue o aplicativo para continuar.
         </Text>
 
         <Pressable
@@ -94,7 +95,13 @@ export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
               { color: colors.primaryForeground },
             ]}
           >
-            Try Again
+            Tentar novamente
+          </Text>
+        </Pressable>
+
+        <Pressable onPress={resetError} style={{ marginTop: 8 }}>
+          <Text style={[styles.message, { color: colors.mutedForeground, fontSize: 13 }]}>
+            Ou toque aqui para ignorar
           </Text>
         </Pressable>
       </View>
