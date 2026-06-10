@@ -1,6 +1,6 @@
-# [Project name]
+# SMARTAPPS BEAUTY
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A full SaaS mobile app for beauty salons, barbershops, and aesthetic clinics. Multi-tenant system with 3 user roles (Admin, Professional, Client), scheduling/calendar, real-time chat, financial reports, service management with profit margins, professional calculator/notes, and 4-language i18n (PT/EN/FR/ES).
 
 ## Run & Operate
 
@@ -14,6 +14,7 @@ _Replace the heading above with the project's name, and this line with one sente
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Mobile: Expo (React Native), Expo Router, AsyncStorage
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
@@ -22,23 +23,43 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/mobile/` — Expo mobile app (main product)
+- `artifacts/mobile/contexts/` — AuthContext, I18nContext, SalonContext
+- `artifacts/mobile/app/(tabs)/` — root auth router (redirects by role)
+- `artifacts/mobile/app/auth/` — login + register screens
+- `artifacts/mobile/app/admin/` — Admin tabs (dashboard, agenda, clients, services, financial, settings)
+- `artifacts/mobile/app/professional/` — Professional tabs (agenda, calculator, notes, notifications)
+- `artifacts/mobile/app/client/` — Client tabs (home, book, appointments, chat)
+- `artifacts/mobile/constants/colors.ts` — Rose/pink beauty theme (light + dark)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- AsyncStorage for all persistence (no backend needed for initial release)
+- 3-role system: admin (salon owner), professional (staff), client (customer)
+- Multi-tenant: every data object has a `tenantId` field for future server isolation
+- i18n via context with PT/EN/FR/ES translations baked in — no external service needed
+- Role-based routing: `(tabs)/index.tsx` reads auth state and redirects to the correct tab group
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Admin**: Full dashboard with revenue KPIs, agenda management with status updates, client CRM, service CRUD with profit margin calculator, financial reports with PDF/Excel export (demo), salon settings with language/color picker and professional invite code
+- **Professional**: Personal agenda view, service commission calculator, client notes (3 categories), push notification center
+- **Client**: Salon homepage with service browsing, 4-step booking wizard (service → professional → date/time → confirm), appointment history with cancel, real-time chat with salon/professionals
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Language: Portuguese (PT-BR) default, 4-language support
+- Theme: Deep purple/rose gold beauty aesthetic
+- Demo accounts (password: 123456): admin@beauty.com, lucia@beauty.com, carlos@beauty.com, maria@email.com
+- Professional invite code: BEAUTY2024
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Auth routing is in `app/(tabs)/index.tsx` — it redirects to `/auth/login` or the appropriate role group
+- The `app/auth/_layout.tsx` is required for Expo Router to recognize the `auth` group
+- All role route groups (`admin`, `professional`, `client`) have their own Tabs layout
+- `expo-linear-gradient` is used extensively — already in package.json
+- `KeyboardAvoidingView` in `client/chat.tsx` is imported from `react-native-keyboard-controller`
 
 ## Pointers
 

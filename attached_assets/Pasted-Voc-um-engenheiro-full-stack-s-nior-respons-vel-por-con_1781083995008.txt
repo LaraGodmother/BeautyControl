@@ -1,0 +1,211 @@
+Você é um engenheiro full-stack sênior responsável por construir um aplicativo SaaS chamado:
+
+💇‍♀️ SMARTAPPS BEAUTY
+
+Um sistema global para salões de beleza, barbearias e clínicas estéticas, com arquitetura multi-tenant, pronto para Google Play Store.
+
+O sistema deve ser 100% funcional, escalável, seguro e sem bugs.
+
+🧠 1. ARQUITETURA SAAS MULTI-TENANT (OBRIGATÓRIO)
+Cada empresa (salão/barbearia/clínica) é um tenant independente
+Todos os dados devem ser isolados por tenant_id
+Nenhuma empresa pode acessar dados de outra
+🔑 Ao criar admin:
+gerar automaticamente:
+tenant_id
+invite_code único
+👥 2. PERFIS DE USUÁRIO (OBRIGATÓRIO)
+
+O sistema terá 3 perfis:
+
+👑 ADMIN (DONO DO SALÃO) — PERFIL COMPLETO
+
+O perfil admin deve ser o mais completo possível.
+
+📊 Gestão geral:
+dashboard completo do salão
+controle de agenda geral
+gestão de clientes
+gestão de funcionários
+gestão de serviços
+💰 FINANCEIRO (IMPORTANTE)
+sistema de relatórios:
+faturamento diário/mensal
+serviços mais vendidos
+lucro estimado
+exportação de relatórios:
+PDF
+planilha Excel
+🧮 CONTROLE DE SERVIÇOS
+ao cadastrar serviços:
+preço base
+custo
+margem de lucro automática (cálculo interno)
+lucro estimado exibido
+campo de observações por serviço:
+instruções de preparo
+informações do procedimento
+notas internas
+📦 PERSONALIZAÇÃO DO APP
+cor principal do app
+logo
+imagem de capa do salão
+💅 3. PROFISSIONAL (FUNCIONÁRIO)
+
+Perfil intermediário funcional.
+
+📅 Agenda:
+agenda própria com horários
+visualização diária/semanal
+💰 CALCULADORA:
+calculadora integrada para:
+preços de serviços
+comissão
+margem de lucro
+total do dia
+📝 FERRAMENTAS:
+bloco de notas interno:
+observações de clientes
+instruções de atendimento
+registros pessoais
+🔔 NOTIFICAÇÕES:
+sistema de alertas:
+novo agendamento
+cancelamentos
+mudanças de horário
+📌 SERVIÇOS:
+visualizar serviços atribuídos
+ver observações do admin (preparação etc.)
+👤 4. CLIENTE (PERFIL SIMPLES E FUNCIONAL)
+
+Perfil leve e fácil de usar.
+
+📍 Funcionalidades:
+ver nome, foto e capa do salão
+ver profissionais disponíveis
+visualizar serviços e preços
+📅 AGENDAMENTO:
+escolher:
+serviço
+profissional
+data e hora
+💬 CHAT:
+conversar com:
+salão
+profissional específico (selecionável)
+💰 ORÇAMENTO:
+solicitar orçamento diretamente
+💬 5. SISTEMA DE CHAT (GLOBAL)
+chat em tempo real
+segmentado por tenant
+cliente ↔ profissional
+cliente ↔ admin
+
+✔ sem vazamento entre empresas
+
+🔐 6. SEGURANÇA (CRÍTICO)
+JWT obrigatório
+token contém:
+user_id
+role
+tenant_id
+backend controla TODA segurança
+frontend nunca deve filtrar dados
+🌐 7. SISTEMA DE IDIOMAS (OBRIGATÓRIO)
+
+Adicionar seletor de idioma na barra superior:
+
+Idiomas:
+Português
+Inglês
+Francês
+Espanhol
+Requisitos:
+TODO o app deve ser traduzido
+troca de idioma atualiza imediatamente:
+botões
+menus
+textos
+mensagens
+erros
+IMPORTANTE:
+valores monetários devem mudar conforme país
+formatação local de números e datas
+📅 8. SISTEMA DE AGENDAMENTO
+calendário visual
+status:
+pendente
+confirmado
+concluído
+cancelado
+notificações automáticas para profissionais
+🧾 9. BANCO DE DADOS (NEON POSTGRES)
+
+Estrutura:
+
+users
+tenants
+clients
+professionals
+services
+appointments
+messages
+financial_reports
+settings (cor, logo, idioma)
+📜 10. POLÍTICA DE PRIVACIDADE (OBRIGATÓRIO)
+
+Gerar automaticamente:
+
+Privacy Policy + Terms of Use
+compatível com Google Play
+explicar:
+dados coletados
+uso do sistema multi-tenant
+segurança
+contato
+
+Adicionar dentro do app + versão web.
+
+🚀 11. DEPLOY FINAL
+
+Preparar para:
+
+Backend: Railway
+Database: Neon PostgreSQL
+Frontend: Expo
+
+Gerar:
+
+APK final sem erros
+pronto para Google Play Store
+🧹 12. REGRAS FINAIS
+nenhum vazamento entre tenants
+performance otimizada
+UX limpa e premium
+revisar todo código antes de finalizar
+garantir estabilidade em login, agenda, chat e pagamentos simulados
+💎 RESULTADO FINAL
+
+Um SaaS global chamado:
+
+✨ SMARTAPPS BEAUTY
+
+Um sistema completo para:
+
+salões
+estética
+barbearias
+
+com:
+✔ multi-tenant
+✔ agenda profissional
+✔ chat
+✔ financeiro
+✔ relatórios PDF/Excel
+✔ calculadora
+✔ bloco de notas
+✔ idiomas globais
+✔ personalização visual
+✔ pronto para vender no mundo
+
+Se quiser, no próximo passo posso te ajudar a dar um u
